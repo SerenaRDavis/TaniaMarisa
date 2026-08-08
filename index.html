@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooted Readings · Lasting Shifts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --plum: #1E0F2A;
+    --plum-mid: #2E1A3E;
+    --plum-light: #4A2A62;
+    --rose: #C4788A;
+    --rose-light: #E8B4BE;
+    --gold: #C8A96A;
+    --gold-light: #E4D0A0;
+    --cream: #F5EFE6;
+    --cream-dark: #E8DDD0;
+    --text-light: #F0E8DC;
+    --text-muted: #A89880;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--plum);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--plum);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem 8rem;
+    overflow: hidden; 
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 60%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(196,120,138,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -5%;
+    width: 50%;
+    height: 60%;
+    background: radial-gradient(ellipse, rgba(200,169,106,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.05;
+    text-align: center;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 1.1s ease forwards 0.4s;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-tagline {
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose-light);
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 1.1s ease forwards 0.6s;
+    margin-bottom: 3.5rem;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin: 0 auto 3.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.8s;
+  }
+
+  .hero-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream-dark);
+    text-align: center;
+    max-width: 560px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1s;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.2s;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-101%);
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+
+  .btn-primary:hover {
+    color: var(--plum);
+  }
+
+  .btn-primary:hover::before {
+    transform: translateX(0);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.6s;
+    text-align: center;
+    width: 100%;
+  }
+
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-muted), transparent);
+    animation: scrollPulse 2s ease-in-out infinite 2s;
+  }
+
+  /* ── SECTION BASE ── */
+  section { position: relative; }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--cream);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--plum);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: #4A3A50;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .about-photo-frame {
+    position: relative;
+    height: 420px;
+  }
+
+  .about-frame {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--plum-light);
+    opacity: 0.3;
+  }
+
+  .about-frame-offset {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: -20px;
+    bottom: -20px;
+    border: 1px solid var(--rose);
+    opacity: 0.2;
+  }
+
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--plum-light);
+    line-height: 1.7;
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  .about-quote cite {
+    display: block;
+    font-style: normal;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-top: 1rem;
+    opacity: 0.8;
+  }
+
+  /* ── PILLARS ── */
+  .pillars {
+    background: var(--plum);
+    overflow: hidden;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+    border: 1px solid rgba(196,120,138,0.2);
+  }
+
+  .pillar {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid rgba(196,120,138,0.2);
+    position: relative;
+    transition: background 0.4s ease;
+  }
+
+  .pillar:last-child { border-right: none; }
+
+  .pillar:hover {
+    background: rgba(196,120,138,0.05);
+  }
+
+  .pillar-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .pillar h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .pillar p {
+    font-size: 0.875rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(240,232,220,0.65);
+  }
+
+  .pillars-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .pillars-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.2;
+    max-width: 400px;
+  }
+
+  .pillars-head p {
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: rgba(240,232,220,0.55);
+    max-width: 320px;
+    line-height: 1.8;
+    padding-bottom: 0.25rem;
+  }
+
+  /* ── SESSIONS ── */
+  .sessions {
+    background: var(--cream-dark);
+  }
+
+  .sessions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .session-card {
+    background: var(--cream);
+    border: 1px solid rgba(74,42,98,0.15);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .session-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--rose);
+  }
+
+  .session-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .session-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .session-type {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .session-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--plum);
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .session-card p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #5A4A60;
+    margin-bottom: 1.5rem;
+  }
+
+  .session-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 2rem;
+  }
+
+  .session-detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .session-detail::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── PROCESS ── */
+  .process {
+    background: var(--plum-mid);
+    overflow: hidden;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--rose), var(--gold), transparent);
+    opacity: 0.3;
+  }
+
+  .process-step {
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .step-dot {
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(200,169,106,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+
+  .step-dot-inner {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .process-step h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .process-step p {
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(240,232,220,0.5);
+  }
+
+  .process-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.2;
+    max-width: 500px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: var(--cream);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial {
+    padding: 2rem;
+    border-top: 1px solid rgba(74,42,98,0.15);
+    position: relative;
+  }
+
+  .testimonial-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: var(--rose);
+    opacity: 0.2;
+    line-height: 0.8;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--plum);
+    margin-bottom: 1.25rem;
+  }
+
+  .testimonial-author {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ── WAITLIST ── */
+  .waitlist {
+    background: var(--plum);
+    text-align: center;
+  }
+
+  .waitlist .section-inner {
+    max-width: 640px;
+  }
+
+  .waitlist-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    opacity: 0.3;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .waitlist h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .waitlist p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(240,232,220,0.6);
+    margin-bottom: 3rem;
+  }
+
+  .waitlist-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .waitlist-row {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .waitlist-form input {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,169,106,0.25);
+    color: var(--text-light);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    outline: none;
+    transition: border-color 0.3s ease;
+    width: 100%;
+  }
+
+  .waitlist-form input::placeholder {
+    color: rgba(240,232,220,0.3);
+  }
+
+  .waitlist-form input:focus {
+    border-color: var(--gold);
+  }
+
+  .waitlist-select {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,169,106,0.25);
+    color: rgba(240,232,220,0.6);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .waitlist-select option {
+    background: var(--plum-mid);
+    color: var(--text-light);
+  }
+
+  .waitlist-select:focus {
+    border-color: var(--gold);
+  }
+
+  .select-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .select-wrap::after {
+    content: '↓';
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    opacity: 0.5;
+    pointer-events: none;
+    font-size: 0.8rem;
+  }
+
+  .btn-submit {
+    padding: 1rem 3rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .btn-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-101%);
+    transition: transform 0.4s ease;
+    z-index: 0;
+  }
+
+  .btn-submit span {
+    position: relative;
+    z-index: 1;
+    transition: color 0.4s ease;
+  }
+
+  .btn-submit:hover span { color: var(--plum); }
+  .btn-submit:hover::before { transform: translateX(0); }
+
+  .waitlist-note {
+    font-size: 0.75rem;
+    color: rgba(240,232,220,0.3);
+    letter-spacing: 0.08em;
+    margin-top: 0.5rem;
+  }
+
+  .success-msg {
+    display: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.6;
+    padding: 2rem;
+    border: 1px solid rgba(200,169,106,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--plum);
+    border-top: 1px solid rgba(196,120,138,0.15);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: rgba(240,232,220,0.25);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(1.1); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { order: -1; }
+    .about-photo-frame { height: 300px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .pillar { border-right: none; border-bottom: 1px solid rgba(196,120,138,0.2); }
+    .pillar:last-child { border-bottom: none; }
+    .sessions-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .process-steps::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .pillars-head { flex-direction: column; }
+    .waitlist-row { flex-direction: column; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .faq-cols { grid-template-columns: 1fr; }
+  }
+
+  /* ── PRICING ── */
+  .pricing {
+    background: var(--cream);
+  }
+
+  .pricing-intro {
+    max-width: 520px;
+  }
+
+  .pricing-intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--plum);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .pricing-intro p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #5A4A60;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .price-card {
+    background: var(--cream);
+    border: 1px solid rgba(74,42,98,0.15);
+    padding: 2.5rem 2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .price-card:hover {
+    border-color: var(--rose);
+    transform: translateY(-4px);
+  }
+
+  .price-card.featured {
+    background: var(--plum);
+    border-color: var(--plum);
+  }
+
+  .price-card.featured .price-type,
+  .price-card.featured .price-name,
+  .price-card.featured .price-amount,
+  .price-card.featured .price-per,
+  .price-card.featured .price-desc,
+  .price-card.featured .price-item {
+    color: var(--text-light);
+  }
+
+  .price-card.featured .price-item { color: rgba(240,232,220,0.65); }
+  .price-card.featured .price-item::before { background: var(--gold); }
+  .price-card.featured .price-divider { background: rgba(200,169,106,0.25); }
+  .price-card.featured .price-badge { display: inline-block; }
+
+  .price-badge {
+    display: none;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--rose);
+    color: var(--cream);
+    padding: 4px 12px;
+    margin-bottom: 1.25rem;
+    align-self: flex-start;
+  }
+
+  .price-type {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.75rem;
+  }
+
+  .price-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--plum);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .price-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(74,42,98,0.1);
+    margin-bottom: 1.5rem;
+  }
+
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--plum);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .price-amount span {
+    font-size: 1.25rem;
+    vertical-align: super;
+    font-weight: 400;
+  }
+
+  .price-per {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+    text-transform: uppercase;
+  }
+
+  .price-desc {
+    font-size: 0.875rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #5A4A60;
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .price-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .price-item {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: #5A4A60;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.5;
+  }
+
+  .price-item::before {
+    content: '';
+    width: 14px;
+    height: 1px;
+    background: var(--rose);
+    flex-shrink: 0;
+  }
+
+  .price-note {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 2.5rem;
+    font-style: italic;
+  }
+
+  /* ── FAQ ── */
+  .faq {
+    background: var(--plum-mid);
+  }
+
+  .faq-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .faq-head p {
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: rgba(240,232,220,0.5);
+    max-width: 420px;
+    line-height: 1.8;
+  }
+
+  .faq-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: 3.5rem;
+    border: 1px solid rgba(196,120,138,0.15);
+    background: rgba(196,120,138,0.15);
+  }
+
+  .faq-item {
+    background: var(--plum-mid);
+    padding: 2.5rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .faq-item:hover { background: rgba(196,120,138,0.05); }
+
+  .faq-item.open { background: rgba(196,120,138,0.07); }
+
+  .faq-q {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .faq-q h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.35;
+  }
+
+  .faq-icon {
+    width: 24px;
+    height: 24px;
+    border: 1px solid rgba(200,169,106,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 14px;
+    transition: transform 0.3s ease;
+    margin-top: 2px;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+
+  .faq-item.open .faq-a { max-height: 600px; padding-top: 1.25rem; }
+
+  .faq-a p {
+    font-size: 0.875rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(240,232,220,0.6);
+  }
+
+/* ── FREE GUIDE ── */
+.free-guide {
+  background: var(--plum);
+}
+
+.guide-content {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.guide-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-light);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.guide-intro {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(240,232,220,0.65);
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+}
+
+.guide-box {
+  background: var(--plum-mid);
+  border: 1px solid rgba(196,120,138,0.2);
+  border-radius: var(--border-radius-lg);
+  padding: 2.5rem 2rem;
+  max-width: 500px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.guide-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-light);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.guide-description {
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(240,232,220,0.65);
+  margin-bottom: 1.75rem;
+}
+
+.guide-form {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--plum-mid);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid rgba(196,120,138,0.2);
+}
+
+.guide-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.guide-btn {
+  width: 100%;
+}
+
+.guide-note {
+  font-size: 0.75rem;
+  color: rgba(240,232,220,0.4);
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .free-guide {
+    padding: 3rem 1.5rem;
+  }
+  
+  .guide-box {
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+  .faq-cols-single {
+    display: flex;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .faq-cols-single .faq-item {
+    width: 100%;
+    max-width: 560px;
+    border: 1px solid rgba(196,120,138,0.2);
+    border-right: 1px solid rgba(196,120,138,0.2);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-ornament">Intuitive Readings &amp; Soul Guidance</span>
+  <h1 class="hero-name">Tania Marisa</h1>
+  <p class="hero-tagline">Rooted Readings &nbsp;·&nbsp; Lasting Shifts</p>
+  <div class="hero-divider"></div>
+  <p class="hero-intro">"Whether you're ready to begin, ready to realign, or ready to finally trust what you already know - you're in the right place."</p>
+  <div class="hero-cta">
+    <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="section-label">About the work</span>
+        <h2>Depth you can feel. Shifts that last.</h2>
+        <p>I'm an intuitive guide and reader for women who feel too much, know too much, and trust themselves too little. The ones who are done second-guessing themselves and ready to move with clarity, intention, and trust.</p>
+        <p>Whether you're standing at the beginning of something you've been afraid to start, in the middle of a success that no longer feels like yours, or in a season of transition wondering what's actually next; this work meets you exactly where you are.</p>
+        <p>Whatever you're carrying; a business decision, a relationship in the middle of a shift, a health choice you can't quite make, a love life that needs honest reflection, or a life chapter you're finally ready to begin - we go where the truth is.</p>
+        <p>It's never too late to begin. It's never too soon to realign. And you have never been too much - you've just been waiting for a space that can hold all of you.</p>
+      </div>
+      <div class="about-visual reveal reveal-delay-2">
+        <div class="about-photo-frame">
+          <div class="about-frame"></div>
+          <div class="about-frame-offset"></div>
+          <div style="position:absolute; inset:30px;">
+            <image-slot id="tania-portrait" placeholder="Photo of Tania"></image-slot>
+          </div>
+        </div>
+        <p class="about-quote">"Rooted in truth. Held in grace."
+          <cite>The guiding intention behind every session</cite>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars">
+  <div class="section-inner">
+    <div class="pillars-head reveal">
+      <h2>Why this work lands differently</h2>
+      <p>Three things that shape every session - and the reason clients come back.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar reveal reveal-delay-1">
+        <div class="pillar-number">01</div>
+        <h3>Wherever you are is the right place to start</h3>
+        <p>Just beginning and not sure you're ready? Already built something and feeling the pull to pivot? Somewhere in between and not sure what to call it? All of it is welcome here. We start exactly where you are -
+not where you think you should be.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <div class="pillar-number">02</div>
+        <h3>Safe enough for the real stuff</h3>
+        <p>You'll feel the difference the moment we begin. There's a warmth here that makes depth feel possible - a space where you can finally say the things you've been carrying, and be met with genuine presence. No judgment. No agenda. No pressure to be further along than you are.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-3">
+        <div class="pillar-number">03</div>
+        <h3>Clarity you can build on</h3>
+        <p>Whether you're starting something new, realigning something existing, or finally giving yourself permission to want what you want - you leave with clarity that's rooted, actionable, and yours. Not a formula. Not a framework. A genuine sense of what's true and what's next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SESSIONS -->
+<section class="sessions">
+  <div class="section-inner">
+    <span class="section-label reveal">Sessions</span>
+    <div class="sessions-grid">
+      <div class="session-card reveal reveal-delay-1">
+        <div class="session-type">1:1 Reading · The Foundation</div>
+        <h3>A session held entirely for you</h3>
+        <p>Whether you're navigating a business decision, a relationship, a health crossroads, a love life that needs honest clarity, or a dream you're finally ready to pursue - this session goes exactly where you need it to go. No script, no agenda. Just honest, grounded intuitive guidance rooted in what's actually true for you right now.</p>
+        <div class="session-details">
+          <div class="session-detail">60-minute virtual session</div>
+          <div class="session-detail">Pre-session energy attunement</div>
+          <div class="session-detail">Full session recording</div>
+          <div class="session-detail">Written clarity notes</div>
+          <div class="session-detail">1 follow-up voice note within 48hrs</div>
+        </div>
+        <a href="#waitlist" class="btn-primary">Join the waitlist</a>
+      </div>
+      <div class="session-card reveal reveal-delay-2">
+        <div class="session-type">1:1 Reading · The Deep Dive</div>
+        <h3>For when you're ready to go all the way in</h3>
+        <p>For the woman with something layered to explore - a relationship pattern, a health decision, a love life at a turning point, a business she's ready to evolve, or a dream she's been sitting on for too long. More depth, more integration, and extended intuitive support while what shifted settles into lasting clarity.</p>
+        <div class="session-details">
+          <div class="session-detail">90-minute virtual session</div>
+          <div class="session-detail">Pre-session energy attunement</div>
+          <div class="session-detail">Full session recording</div>
+          <div class="session-detail">Written clarity notes</div>
+          <div class="session-detail">3 follow-up voice notes over 30 days</div>
+          <div class="session-detail">Integration check-in at day 14</div>
+        </div>
+        <a href="#waitlist" class="btn-primary">Join the waitlist</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="section-inner">
+    <div class="process-head reveal">
+      <span class="section-label">How it works</span>
+      <h2>From first curiosity to lasting clarity</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-dot"><div class="step-dot-inner"></div></div>
+        <h3>Join the list</h3>
+        <p>Add your name below. You'll hear from me personally when a spot opens, no automated blasts.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-dot"><div class="step-dot-inner"></div></div>
+        <h3>We connect</h3>
+        <p>A short intake so I can understand what you're carrying before we begin. Nothing formal, just honest.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-dot"><div class="step-dot-inner"></div></div>
+        <h3>Your session</h3>
+        <p>We meet in a held, unhurried space. The reading goes where it needs to go.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="step-dot"><div class="step-dot-inner"></div></div>
+        <h3>You integrate</h3>
+        <p>You leave with clarity, notes, and a recording. The shift is yours to carry forward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <span class="section-label reveal">What clients say</span>
+    <div class="testimonials-grid">
+      <div class="testimonial reveal reveal-delay-1">
+        <div class="testimonial-mark">"</div>
+        <p>I was at a crossroads with a relationship I'd been avoiding facing honestly for over a year. I wasn't sure what I was hoping for going in, but what I got was truth delivered with no judgement, and so much warmth that it didn't even sting. It just landed. </p>
+        <span class="testimonial-author">Tamara L.</span>
+      </div>
+     <div class="testimonial reveal reveal-delay-2">
+        <div class="testimonial-mark">"</div>
+        <p>Tania said the thing I'd been circling around for years. Not in a harsh way, in a way that made me feel finally understood.</p>
+        <span class="testimonial-author">Lauren S.</span>
+      </div>
+      <div class="testimonial reveal reveal-delay-3">
+        <div class="testimonial-mark">"</div>
+        <p>I have ADHD and I've spent most of my life being told I'm 'too much.' This was the first space where that was never once true. She held every scattered, spiraling, contradictory part of me with such care, and somehow brought it all into focus. I left knowing exactly what my next step was. Not because she told me. Because she helped me finally hear myself.</p>
+        <span class="testimonial-author">Micah R.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="section-inner">
+    <div class="pricing-intro reveal">
+      <span class="section-label">Investment</span>
+      <h2>Choose the container that's right for you</h2>
+      <p>Every session is prepared for, held with care, and followed through on, whether you're just beginning, ready to realign, or somewhere beautifully in between.</p>
+      <p style="margin-top: 0.875rem; font-size: 0.8rem; color: var(--rose); letter-spacing: 0.05em;">The first 25 sessions are offered at a founding rate. After that, pricing moves to its permanent home.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="price-card reveal reveal-delay-1">
+        <div class="price-badge" style="display:inline-block; background: var(--rose); color: var(--cream); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; padding: 4px 12px; margin-bottom: 1.25rem; align-self: flex-start;">Founding rate</div>
+        <div class="price-type">1:1 Reading · The Foundation</div>
+        <div class="price-name">60-minute session</div>
+        <div class="price-divider"></div>
+        <div class="price-amount"><span>$</span>555</div>
+        <div class="price-per">founding rate · moves to $999</div>
+        <p class="price-desc">A focused, private reading for one clear area of your life. I tune in before we meet, so when we sit down together, we're already in it.</p>
+        <div class="price-items">
+          <div class="price-item">Pre-session energy attunement</div>
+          <div class="price-item">60-minute virtual session</div>
+          <div class="price-item">Full session recording</div>
+          <div class="price-item">Written clarity notes</div>
+          <div class="price-item">1 follow-up voice note within 48hrs</div>
+        </div>
+        <a href="#waitlist" class="btn-primary">Claim your spot</a>
+      </div>
+
+      <div class="price-card featured reveal reveal-delay-2">
+        <div class="price-badge">Most requested</div>
+        <div class="price-type">1:1 Reading · The Deep Dive</div>
+        <div class="price-name">90-minute session</div>
+        <div class="price-divider"></div>
+        <div class="price-amount"><span>$</span>999</div>
+        <div class="price-per">90 minutes · full rate</div>
+        <p class="price-desc">For when you're ready to go further. More time, more depth, and extended support while you integrate what shifts.</p>
+        <div class="price-items">
+          <div class="price-item">Pre-session energy attunement</div>
+          <div class="price-item">90-minute virtual session</div>
+          <div class="price-item">Full session recording</div>
+          <div class="price-item">Written clarity notes</div>
+          <div class="price-item">3 follow-up voice notes over 30 days</div>
+          <div class="price-item">Integration check-in at day 14</div>
+        </div>
+        <a href="#waitlist" class="btn-primary">Join the waitlist</a>
+      </div>
+
+      <div class="price-card reveal reveal-delay-3">
+        <div class="price-type">Group Session</div>
+        <div class="price-name">The Circle</div>
+        <div class="price-divider"></div>
+        <div class="price-amount" style="font-size: 2rem;">Coming</div>
+        <div class="price-per">seasonal · announcement soon</div>
+        <p class="price-desc">A small, carefully held virtual group experience. You'll receive personal guidance within a shared container; held, witnessed, and transformed alongside women who truly understand.</p>
+        <div class="price-items">
+          <div class="price-item">3-hour virtual group session</div>
+          <div class="price-item">3-5 participants max</div>
+          <div class="price-item">Session recording</div>
+          <div class="price-item">Community access</div>
+        </div>
+        <a href="#waitlist" class="btn-primary">Join the waitlist</a>
+      </div>
+
+    </div>
+    <p class="price-note reveal">The founding rate of $555 is available for the first 25 sessions only, no extensions. If you're ready, the door is open now.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="section-inner">
+    <div class="faq-head reveal">
+      <span class="section-label">Questions</span>
+      <h2>Things people often wonder before reaching out</h2>
+      <p>If something isn't answered here, you're welcome to ask in the waitlist form.</p>
+    </div>
+    <div class="faq-cols reveal">
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h3>What kinds of things do women bring to sessions?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <p>Everything. Business decisions, career pivots, relationships they're unsure about, love lives that need honest reflection, health choices they've been circling, communication patterns they want to understand, dreams they haven't given themselves permission to start, and chapters they're ready to close or begin. There is no topic too big, too small, or too personal. If it's been living rent-free in your mind and body - it belongs in a session.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h3>What actually happens in a session?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <p>We begin with a short check-in so I understand what you're carrying into the space. From there, I follow the energy - which might mean working with what you've brought, or going somewhere you didn't expect. Sessions are conversational, not performative. You're never just a passive recipient. We move through it together, and you leave with something concrete to hold onto.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h3>Do I need to prepare anything beforehand?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <p>No ritual, no research required. The most useful thing you can do is arrive with an open mind and, if it feels helpful, a loose sense of what you'd like clarity on. You don't need a perfectly formed question - "I've been feeling stuck and I don't know why" is more than enough to begin. Come as you are.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h3>Is this for me if I'm new to readings?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <p>Completely. Whether you've never had a reading before, you've tried other things and they haven't quite landed, or you're a deeply self-aware woman who simply needs someone to help you hear through the noise - this work is for you. There's nothing to believe in, nothing to get right, and no stage of the journey that's too early or too late. The only requirement is a genuine desire to get clear.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="faq-cols-single reveal">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <h3>How long until I hear back after joining?</h3>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a">
+          <p>I open spots seasonally and reach out personally - not through automated sequences. Timing depends on current availability, but everyone on the list hears from me directly. If you have a particular timeframe in mind or something pressing, mention it in the form and I'll do my best to accommodate.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- WAITLIST -->
+<section class="waitlist" id="waitlist">
+  <div class="section-inner">
+    <span class="waitlist-ornament">✦</span>
+    <h2 class="reveal">25 founding spots. This is one of them.</h2>
+    <p class="reveal">This isn't a mass offering. Each session is held with depth, care, and presence, which means only a small number of spaces are opened at a time.
+
+The first 25 women are invited into a founding rate of $555. After that, sessions move to their permanent rate of $999.
+
+</p>
+
+    <div class="waitlist-form reveal" id="waitlist-form">
+      <div class="waitlist-row">
+        <input type="text" placeholder="Your first name" id="fname" />
+        <input type="email" placeholder="Your email address" id="femail" />
+      </div>
+      <div class="select-wrap">
+        <select class="waitlist-select" id="ftype">
+          <option value="" disabled selected>I'm interested in… (select one)</option>
+          <option value="founding">1:1 Founding Session · $555 (60 min)</option>
+          <option value="deepdive">1:1 Deep Dive · $999 (90 min)</option>
+          <option value="group">The Circle · Group Session</option>
+          <option value="both">Not sure yet, help me decide</option>
+        </select>
+      </div>
+      <input type="text" placeholder="Where are you right now beginning, pivoting, or somewhere in between? (optional)" id="fintent" />
+      <button class="btn-submit" onclick="handleSubmit()"><span>Claim my founding spot</span></button>
+      <p class="waitlist-note">Submitted quietly and held with care. You'll hear from me personally when a space opens.</p>
+    </div>
+
+    <div class="success-msg" id="success-msg">
+      Your spot has been received with care.<br>
+      I'll be in touch personally when a space opens.
+    </div>
+  </div>
+</section>
+
+<footer>
+
+<!-- FREE GUIDE SECTION -->
+<section class="free-guide" id="free-guide">
+  <div class="section-inner">
+    <div class="guide-content reveal">
+      <span class="section-label">Not ready yet?</span>
+      <h2>Start here</h2>
+      <p class="guide-intro">Not quite ready for private work, but you know something needs to shift? This free guide is for you.</p>
+      
+      <div class="guide-box">
+        <h3>Is It Intuition or Anxiety?</h3>
+        <p class="guide-description">A practical guide to recognizing the difference between fear, nervous system activation, and true intuitive knowing. The same three questions that change everything in my sessions. Now in your inbox.</p>
+        <a href="#guide-form" class="btn-primary">Get the free guide</a>
+      </div>
+    </div>
+
+    <form name="free-guide" method="POST" data-netlify="true" class="guide-form reveal" id="guide-form">
+  <input type="hidden" name="form-name" value="free-guide">
+  <div class="guide-form-row">
+    <div class="field">
+      <input type="text" name="name" required placeholder=" ">
+      <label>Your first name</label>
+    </div>
+    <div class="field">
+      <input type="email" name="email" required placeholder=" ">
+      <label>Your email address</label>
+    </div>
+  </div>
+  <button type="submit" class="btn-submit guide-btn">
+    <span>Send me the guide</span>
+  </button>
+  <p class="guide-note">The guide will be emailed to you instantly. Depth over noise, no inbox chaos.</p>
+</form>
+        </div>
+</section>
+  <p>© 2026 &nbsp;·&nbsp; Tania Marisa &nbsp;·&nbsp; Rooted Readings. Lasting Shifts.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function toggleFaq(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  function handleSubmit() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    if (!name || !email) {
+      document.getElementById('fname').style.borderColor = name ? 'rgba(200,169,106,0.25)' : 'rgba(196,120,138,0.6)';
+      document.getElementById('femail').style.borderColor = email ? 'rgba(200,169,106,0.25)' : 'rgba(196,120,138,0.6)';
+      return;
+    }
+    document.getElementById('waitlist-form').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  }
+</script>
+</body>
+</html>
