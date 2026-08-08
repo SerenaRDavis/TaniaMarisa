@@ -1127,7 +1127,6 @@
 .guide-box {
   background: var(--plum-mid);
   border: 1px solid rgba(196,120,138,0.2);
-  border-radius: var(--border-radius-lg);
   padding: 2.5rem 2rem;
   max-width: 500px;
   margin: 0 auto 3rem;
@@ -1157,7 +1156,6 @@
   margin: 0 auto;
   padding: 2rem;
   background: var(--plum-mid);
-  border-radius: var(--border-radius-lg);
   border: 1px solid rgba(196,120,138,0.2);
 }
 
@@ -1166,6 +1164,28 @@
   flex-direction: column;
   gap: 1rem;
   margin-bottom: 1.5rem;
+}
+
+.guide-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(200,169,106,0.25);
+  color: var(--text-light);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.guide-input::placeholder {
+  color: rgba(240,232,220,0.3);
+}
+
+.guide-input:focus {
+  border-color: var(--gold);
 }
 
 .guide-btn {
@@ -1561,23 +1581,20 @@ The first 25 women are invited into a founding rate of $555. After that, session
       </div>
     </div>
 
-    <form name="free-guide" method="POST" data-netlify="true" class="guide-form reveal" id="guide-form">
-  <input type="hidden" name="form-name" value="free-guide">
+    <form class="guide-form reveal" id="guide-form" onsubmit="return handleGuideSubmit(event)">
   <div class="guide-form-row">
-    <div class="field">
-      <input type="text" name="name" required placeholder=" ">
-      <label>Your first name</label>
-    </div>
-    <div class="field">
-      <input type="email" name="email" required placeholder=" ">
-      <label>Your email address</label>
-    </div>
+    <input type="text" id="gname" required placeholder="Your first name" class="guide-input">
+    <input type="email" id="gemail" required placeholder="Your email address" class="guide-input">
   </div>
   <button type="submit" class="btn-submit guide-btn">
     <span>Send me the guide</span>
   </button>
   <p class="guide-note">The guide will be emailed to you instantly. Depth over noise, no inbox chaos.</p>
 </form>
+<div class="success-msg" id="guide-success-msg" style="max-width:480px; margin:0 auto;">
+  Your guide is on its way.<br>
+  Check your inbox in the next few minutes.
+</div>
         </div>
 </section>
   <p>© 2026 &nbsp;·&nbsp; Tania Marisa &nbsp;·&nbsp; Rooted Readings. Lasting Shifts.</p>
@@ -1609,8 +1626,34 @@ The first 25 women are invited into a founding rate of $555. After that, session
       document.getElementById('femail').style.borderColor = email ? 'rgba(200,169,106,0.25)' : 'rgba(196,120,138,0.6)';
       return;
     }
+    const fd = new FormData();
+    fd.append('name', name);
+    fd.append('email', email);
+    fd.append('interested_in', document.getElementById('ftype').value);
+    fd.append('where_they_are', document.getElementById('fintent').value.trim());
+    fd.append('_subject', 'New waitlist signup — Rooted Readings');
+    fetch('https://formsubmit.co/hellotaniamarisa@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd }).catch(() => {});
     document.getElementById('waitlist-form').style.display = 'none';
     document.getElementById('success-msg').style.display = 'block';
+  }
+
+  function handleGuideSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('gname').value.trim();
+    const email = document.getElementById('gemail').value.trim();
+    if (!name || !email) {
+      document.getElementById('gname').style.borderColor = name ? 'rgba(200,169,106,0.25)' : 'rgba(196,120,138,0.6)';
+      document.getElementById('gemail').style.borderColor = email ? 'rgba(200,169,106,0.25)' : 'rgba(196,120,138,0.6)';
+      return false;
+    }
+    const fd = new FormData();
+    fd.append('name', name);
+    fd.append('email', email);
+    fd.append('_subject', 'Free guide request — Rooted Readings');
+    fetch('https://formsubmit.co/hellotaniamarisa@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd }).catch(() => {});
+    document.getElementById('guide-form').style.display = 'none';
+    document.getElementById('guide-success-msg').style.display = 'block';
+    return false;
   }
 </script>
 </body>
